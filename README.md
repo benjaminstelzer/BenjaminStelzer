@@ -26,43 +26,28 @@ that autonomous changes drift away from the plan.
 
 ## How it fits together
 
-Take a feature that touches both the backend and the interface. Plan records
-the goal, decisions, tasks and acceptance criteria. When I ask Workflow to run
-it in Codex, a coordinator hands clearly bounded pieces to worker chats. The
-workers implement and test the changes following Code's engineering rules, and
-UI adds the interface decisions and checks the rendered result.
+Plan records the goal, decisions, original Steps and acceptance criteria. In
+Codex, Mainloop keeps planning, implementation and checks in the current chat.
+Read-only Explorers investigate questions; fresh independent Reviewers inspect
+changed Steps and the complete Work Item. Findings return to one bounded
+correction. Accepted progress and versionable changes go into Plan and Git.
+Code supplies the engineering rules, and UI adds interface and rendered checks.
 
-Separate reviewers then look at the work. Findings go back for correction,
-accepted progress is written into the Plan, and successor chats take over the
-unfinished assignment and the open issues. Nobody has to reconstruct the
-project from a long conversation.
-
-```mermaid
-flowchart TD
-    P["Plan: goal, tasks and acceptance criteria"] --> C["Workflow coordinator"]
-    C --> W["Worker: implement and test<br/>Code + UI where needed"]
-    W --> R["Independent review<br/>when required"]
-    R -->|Findings: new worker| W
-    R -->|Required checks pass| A["Coordinator: accept work<br/>and update Plan"]
-    A -->|Work remains| C
-    A -->|Plan complete| D["Done"]
-```
-
-A small fix may only need Code, or Code and UI. Longer tasks add planning and
-coordination on top, but the engineering foundation stays the same.
+A small fix may only need Code, or Code and UI. For longer tasks I use Plan
+to track the work and Mainloop to run it one Step at a time.
 
 ## Scoville Suite
 
-If you work in Codex, use
-[Scoville Suite for Codex](https://github.com/benjaminstelzer/scoville-suite-for-codex).
-For Claude Code and other Agent Skills hosts, use
-[Scoville Suite](https://github.com/benjaminstelzer/scoville-suite). Both
-include Code, Plan, UI and Handoff. The Codex edition adds Workflow, Ask and
-Setup. Workflow is Codex-only for now because Codex is my daily driver. A
-Claude Code version is planned.
+Choose [Scoville Suite for Codex Mainloop](https://github.com/benjaminstelzer/scoville-suite-for-codex-mainloop)
+for Codex, or [Scoville Suite](https://github.com/benjaminstelzer/scoville-suite)
+for Claude Code and other Agent Skills hosts. Both include Code, Plan, UI,
+Handoff, Project Context Cleanup and Skillwriter. Mainloop adds Workflow, Ask
+and Setup. It is the maintained Codex edition; migration from earlier copies
+is explicit and preserves personal settings.
 
-- [Workflow for Codex](https://github.com/benjaminstelzer/scoville-suite-for-codex/tree/main/members/scoville-workflow-for-codex)
-  runs a repository Plan across workers, reviewers and successor chats.
+- [Workflow for Codex](https://github.com/benjaminstelzer/scoville-suite-for-codex-mainloop/tree/main/packages/scoville-workflow-for-codex)
+  runs one original Step at a time in the current chat, with read-only Explorers
+  and fresh independent Reviewers.
 - [Code](https://github.com/benjaminstelzer/scoville-code)
   guides implementation, diagnosis and review, with checks that match what a
   mistake would actually cost.
@@ -70,18 +55,30 @@ Claude Code version is planned.
   keeps goals, tasks, decisions and progress available from one session to
   the next.
 - [UI](https://github.com/benjaminstelzer/scoville-ui)
-  covers interface structure, wording and interaction and checks the rendered
-  result, including plugin-owned WordPress admin pages.
+  covers interface structure, wording, interaction and rendered checks,
+  including plugin-owned WordPress admin pages.
 - [Handoff](https://github.com/benjaminstelzer/scoville-handoff)
-  turns unfinished work into a prompt another session can continue from, for
-  transfers outside Workflow.
+  turns unfinished work into a continuation prompt for requested transfers.
 - [Ask for Codex](https://github.com/benjaminstelzer/scoville-ask-for-codex)
-  brings in independent, read-only advice from the Codex or Claude advisers
-  you configure.
-- [Setup](https://github.com/benjaminstelzer/scoville-suite-for-codex/tree/main/members/scoville-setup)
-  manages the project's model and Workflow settings.
+  gets independent read-only advice from configured Codex or Claude advisers.
+- [Setup](https://github.com/benjaminstelzer/scoville-suite-for-codex-mainloop/tree/main/packages/scoville-setup)
+  manages the project's fixed model pairs and explicit legacy migration.
 
-Each Skill except Workflow and Setup is also available on its own.
+- [Project Context Cleanup](https://github.com/benjaminstelzer/scoville-suite/tree/main/packages/scoville-project-context-cleanup)
+  handles requested edits to project rules and index text while preserving meaning,
+  scope and record ownership.
+
+- [Skillwriter](https://github.com/benjaminstelzer/scoville-skillwriter)
+  writes and reviews Skills and reusable prompts for current frontier models.
+
+Code, Plan, UI, Handoff, Ask and Skillwriter are also available on their own.
+Workflow, Setup and Project Context Cleanup come through their suites.
+
+## Applications
+
+- [Plan Viewer downloads](https://github.com/benjaminstelzer/scoville-plan-viewer/releases/latest)
+  provides a read-only desktop view of local Plans, progress and Decisions across
+  projects. Builds and updates are independent of the Scoville Plan Skill.
 
 ## How I work
 
@@ -103,7 +100,7 @@ compare the next runs with earlier results: did the original failure go away,
 and did anything change elsewhere? Repeated searches, unnecessary checks and
 oversized output count too, because they eat time and context the task needs.
 
-I deliberately test with smaller models than the ones I use every day. The
-instructions have to work without a stronger model filling in missing context
-or resolving ambiguities. When those runs fail, they show where the wording,
-scope or order still needs work.
+I use gpt-6.1-sol with low reasoning as the baseline for targeted model tests.
+The cases check actual actions, preserved boundaries and whether the result
+helps its next recipient. Source review and shorter text alone do not establish
+that a model follows the instructions.
