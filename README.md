@@ -41,8 +41,8 @@ to track the work and Mainloop to run it one Step at a time.
 Choose [Scoville Suite for Codex Mainloop](https://github.com/benjaminstelzer/scoville-suite-for-codex-mainloop)
 for Codex, or [Scoville Suite](https://github.com/benjaminstelzer/scoville-suite)
 for Claude Code and other Agent Skills hosts. Both include Code, Plan, UI,
-Handoff, Project Context Cleanup and Skillwriter. Mainloop adds Workflow, Ask
-and Setup. It is the maintained Codex edition; migration from earlier copies
+Handoff, Project Context Cleanup, Skillwriter and Clear Prose. Mainloop adds
+Workflow, Ask and Setup. It is the maintained Codex edition; migration from earlier copies
 is explicit and preserves personal settings.
 
 - [Workflow for Codex](https://github.com/benjaminstelzer/scoville-suite-for-codex-mainloop/tree/main/packages/scoville-workflow-for-codex)
@@ -70,8 +70,11 @@ is explicit and preserves personal settings.
 
 - [Skillwriter](https://github.com/benjaminstelzer/scoville-skillwriter)
   writes and reviews Skills and reusable prompts for current frontier models.
+- [Clear Prose](https://github.com/benjaminstelzer/scoville-clear-prose)
+  writes German and English text that you follow on the first reading.
 
-Code, Plan, UI, Handoff, Ask and Skillwriter are also available on their own.
+Code, Plan, UI, Handoff, Ask, Skillwriter and Clear Prose are also available on
+their own.
 Workflow, Setup and Project Context Cleanup come through their suites.
 
 ## Applications
