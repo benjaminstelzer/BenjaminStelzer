@@ -29,9 +29,10 @@ that autonomous changes drift away from the plan.
 Plan records the goal, decisions, Steps and acceptance criteria. In Codex,
 Scoville Suite for Codex Mainloop keeps planning, implementation and checks in
 the current chat.
-Read-only Explorers investigate questions. Fresh independent Reviewers inspect
-changed Steps and the complete Work Item. Their findings lead to one bounded
-correction. Accepted progress and versionable changes go into Plan and Git.
+There, Workflow uses read-only Explorers to investigate questions. Fresh
+independent Reviewers inspect the changed Steps and the complete task, and
+their findings lead to one bounded correction. Accepted progress goes into
+Plan, and versionable changes go into Git.
 Code supplies the engineering rules, and UI adds interface and rendered checks.
 
 A small fix may only need Code, or Code and UI. For longer tasks I use Plan to
@@ -43,9 +44,9 @@ Choose [Scoville Suite for Codex Mainloop](https://github.com/benjaminstelzer/sc
 for Codex, or [Scoville Suite](https://github.com/benjaminstelzer/scoville-suite)
 for Claude Code and other Agent Skills hosts. Both include Code, Plan, UI,
 Handoff, Project Context Cleanup, Skillwriter and Clear Prose. Mainloop adds
-Workflow, Ask and Setup. It is the maintained Codex edition. Moving from
-earlier copies happens only when you ask for it and preserves personal
-settings.
+Workflow, Ask and Setup. It is the maintained Codex edition. Switching from an
+earlier copy of the Codex edition happens only when you ask for it and keeps
+your personal settings.
 
 - [Workflow for Codex](https://github.com/benjaminstelzer/scoville-suite-for-codex-mainloop/tree/main/packages/scoville-workflow-for-codex)
   runs one Step at a time in the current chat, exactly as the Plan states it,
@@ -57,8 +58,8 @@ settings.
   keeps goals, tasks, decisions and progress available from one session to
   the next.
 - [UI](https://github.com/benjaminstelzer/scoville-ui)
-  covers interface structure, wording, interaction and rendered checks,
-  including plugin-owned WordPress admin pages.
+  covers interface structure, wording, interaction and rendered checks. This
+  includes WordPress admin pages that belong to a plugin.
 - [Handoff](https://github.com/benjaminstelzer/scoville-handoff)
   turns unfinished work into a continuation prompt for requested transfers.
 - [Ask for Codex](https://github.com/benjaminstelzer/scoville-ask-for-codex)
@@ -102,10 +103,11 @@ that grows into layers of checks costing more than the problem is worth.
 Those findings turn into test cases and corrections to the instructions. I
 compare the next runs with earlier results: did the original failure go away,
 and did anything change elsewhere? Repeated searches, unnecessary checks and
-oversized output count too, because they eat time and context the task needs.
+oversized output count too, because they cost time and context that the task needs.
 
 I use `gpt-6.2-sol` and Claude Opus 5.5 at medium reasoning effort as the
 baseline for targeted model tests.
-The cases check actual actions, preserved boundaries and whether the result
-helps its next recipient. Source review and shorter text alone do not establish
-that a model follows the instructions.
+The cases check what the model actually does, whether it keeps the boundaries
+and whether the result helps whoever receives it next. Reviewing the
+instructions or shortening them does not by itself show that a model follows
+them.
