@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 - Choosing a Scoville Skill
+
+The profile now groups the Skills by edition and explains how I use them
+for a single fix and for work that takes several sessions.
+
 ## v1.0.7 - 2026-09-12
 
 - Included the existing Ask Astra for Review entry in the released profile.
