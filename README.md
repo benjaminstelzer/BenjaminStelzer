@@ -55,6 +55,12 @@ The Codex edition adds three more.
 Workflow, Setup and Project Context Cleanup come only with their respective
 suites. You can also install any of the other Skills on its own.
 
+## WordPress Skills
+
+[Fluid Base for Divi](https://github.com/benjaminstelzer/fluid-base-for-divi-skill)
+helps an agent trace a font size or a gap back to the setting that controls it.
+That matters when you want to change one module and leave the others alone.
+
 ## Applications
 
 [Scoville Plan Viewer](https://github.com/benjaminstelzer/scoville-plan-viewer/releases/latest)
